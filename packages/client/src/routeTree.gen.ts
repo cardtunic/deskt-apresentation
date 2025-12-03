@@ -10,44 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as D0b86d05678347be86c4184cd60b090aIndexRouteImport } from './routes/d0b86d05-6783-47be-86c4-184cd60b090a.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const D0b86d05678347be86c4184cd60b090aIndexRoute =
-  D0b86d05678347be86c4184cd60b090aIndexRouteImport.update({
-    id: '/d0b86d05-6783-47be-86c4-184cd60b090a/',
-    path: '/d0b86d05-6783-47be-86c4-184cd60b090a/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/d0b86d05-6783-47be-86c4-184cd60b090a': typeof D0b86d05678347be86c4184cd60b090aIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/d0b86d05-6783-47be-86c4-184cd60b090a': typeof D0b86d05678347be86c4184cd60b090aIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/d0b86d05-6783-47be-86c4-184cd60b090a/': typeof D0b86d05678347be86c4184cd60b090aIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/d0b86d05-6783-47be-86c4-184cd60b090a'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/d0b86d05-6783-47be-86c4-184cd60b090a'
-  id: '__root__' | '/' | '/d0b86d05-6783-47be-86c4-184cd60b090a/'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  D0b86d05678347be86c4184cd60b090aIndexRoute: typeof D0b86d05678347be86c4184cd60b090aIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -59,20 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/d0b86d05-6783-47be-86c4-184cd60b090a/': {
-      id: '/d0b86d05-6783-47be-86c4-184cd60b090a/'
-      path: '/d0b86d05-6783-47be-86c4-184cd60b090a'
-      fullPath: '/d0b86d05-6783-47be-86c4-184cd60b090a'
-      preLoaderRoute: typeof D0b86d05678347be86c4184cd60b090aIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  D0b86d05678347be86c4184cd60b090aIndexRoute:
-    D0b86d05678347be86c4184cd60b090aIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

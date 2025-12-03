@@ -1,6 +1,6 @@
-import ViewPage from "@client/pages/view/view.page";
+import IndexPage from "@client/pages/index/index.page";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: ViewPage,
+  component: IndexPage,
 });
