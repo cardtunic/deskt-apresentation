@@ -1,0 +1,25 @@
+{
+  "name": "server",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch ./src/app.ts"
+  },
+  "exports": {
+    "./rpc": "./src/rpc.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@hono/standard-validator": "^0.1.5",
+    "hono": "catalog:",
+    "neverthrow": "catalog:",
+    "valibot": "catalog:",
+    "schemas": "workspace:*",
+    "utils": "workspace:*"
+  }
+}

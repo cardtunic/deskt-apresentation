@@ -1,0 +1,22 @@
+{
+  "name": "deskt-apresentation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bunx concurrently --names \"server,client\" \"bun run dev:server\" \"bun run dev:client\"",
+    "dev:server": "bun --elide-lines=0 --filter server dev",
+    "dev:client": "bun --elide-lines=0 --filter client dev"
+  },
+  "workspaces": {
+    "packages": [
+      "./packages/*"
+    ],
+    "catalog": {
+      "typescript": "^5",
+      "@types/bun": "latest",
+      "hono": "^4.9.7",
+      "neverthrow": "^8.2.0",
+      "valibot": "^1.2.0"
+    }
+  }
+}
